@@ -1,0 +1,8 @@
+egide_telemetry_v17.jsonl
+novasuite_empire_v37_v48.tgz
+offhost_backup/
+sandbox/
+*.pem
+*.key
+*.env
+.DS_Store
