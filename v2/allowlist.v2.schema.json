@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NovaSuite Allowlist v2.0",
+  "type": "object",
+  "required": ["version", "rules"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "const": "2.0" },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["proto", "port", "reason"],
+        "additionalProperties": false,
+        "properties": {
+          "proto": { "enum": ["tcp", "udp"] },
+          "port": { "type": "integer", "minimum": 1, "maximum": 65535 },
+          "bind": { "type": "string", "minLength": 1 },
+          "process": { "type": "string", "minLength": 1 },
+          "reason": { "type": "string", "minLength": 8 },
+          "justification": { "type": "string", "minLength": 12 },
+          "expires_at": { "type": ["string", "null"], "format": "date" },
+          "reviewed_by": { "type": "string", "minLength": 2 }
+        }
+      }
+    }
+  }
+}
