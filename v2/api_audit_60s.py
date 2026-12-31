@@ -2,7 +2,8 @@ from collections import defaultdict, deque
 from pathlib import Path
 import time
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, Header, HTTPException, Request
+from fastapi import Header
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
@@ -37,7 +38,10 @@ async def guardrails_middleware(request: Request, call_next):
     return response
 
 @app.post("/api/audit-60s")
-def audit_60s(payload: SnapshotPayload):
+def audit_60s(payload: SnapshotPayload, x_api_key: str | None = Header(default=None)):
+    expected_key = os.environ.get("NOVASUITE_API_KEY")
+    if expected_key and x_api_key != expected_key:
+        raise HTTPException(status_code=401, detail="Invalid or missing API key")
     rules = load_allowlist(ALLOWLIST_PATH)
     buckets = {"allowed": [], "review": [], "unknown": []}
 
