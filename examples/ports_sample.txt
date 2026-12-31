@@ -1,0 +1,14 @@
+Netid State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess
+udp   UNCONN 0      0            0.0.0.0:42162      0.0.0.0:*    users:(("kdeconnectd",pid=2489,fd=24))
+udp   UNCONN 0      0            0.0.0.0:58684      0.0.0.0:*    users:(("kdeconnectd",pid=2489,fd=22))
+udp   UNCONN 0      0            0.0.0.0:37499      0.0.0.0:*    users:(("kdeconnectd",pid=2489,fd=25))
+udp   UNCONN 0      0            0.0.0.0:5353       0.0.0.0:*    users:(("kdeconnectd",pid=2489,fd=19))
+udp   UNCONN 0      0            0.0.0.0:40423      0.0.0.0:*    users:(("kdeconnectd",pid=2489,fd=26))
+udp   UNCONN 0      0                  *:1716             *:*    users:(("kdeconnectd",pid=2489,fd=17))
+udp   UNCONN 0      0                  *:54357            *:*    users:(("kdeconnectd",pid=2489,fd=23))
+udp   UNCONN 0      0                  *:5353             *:*    users:(("kdeconnectd",pid=2489,fd=21))
+tcp   LISTEN 0      4096       127.0.0.1:11434      0.0.0.0:*   
+tcp   LISTEN 0      4096       127.0.0.1:37717      0.0.0.0:*   
+tcp   LISTEN 0      128          0.0.0.0:22         0.0.0.0:*   
+tcp   LISTEN 0      128             [::]:22            [::]:*   
+tcp   LISTEN 0      50                 *:1716             *:*    users:(("kdeconnectd",pid=2489,fd=18))

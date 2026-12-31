@@ -1,0 +1,40 @@
+{
+  "version": "1.1",
+  "rules": [
+    {
+      "proto": "tcp",
+      "port": 11434,
+      "bind": "127.0.0.1",
+      "process": "*",
+      "reason": "API locale Ollama (boucle interne uniquement)"
+    },
+    {
+      "proto": "udp",
+      "port": 1716,
+      "bind": "*",
+      "process": "kdeconnectd",
+      "reason": "Decouverte locale KDE Connect"
+    },
+    {
+      "proto": "tcp",
+      "port": 1716,
+      "bind": "*",
+      "process": "kdeconnectd",
+      "reason": "Transport local KDE Connect"
+    },
+    {
+      "proto": "udp",
+      "port": 5353,
+      "bind": "*",
+      "process": "kdeconnectd",
+      "reason": "mDNS / decouverte locale"
+    },
+    {
+      "proto": "tcp",
+      "port": 22,
+      "bind": "*",
+      "process": "*",
+      "reason": "A qualifier: restreindre SSH (IPv4/IPv6) a l'interface interne ou VPN"
+    }
+  ]
+}

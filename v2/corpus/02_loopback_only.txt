@@ -1,0 +1,2 @@
+LISTEN 0 128 127.0.0.1:11434 0.0.0.0:* users:(("ollama",pid=1200,fd=5))
+LISTEN 0 128 [::1]:631 [::]:* users:(("cupsd",pid=810,fd=6))
