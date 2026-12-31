@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""NovaSuite V2.1 - Deterministic exposure correlation & risk scoring (read-only)."""
+"""NovaSuite V2.2 - Deterministic exposure correlation & risk scoring (read-only)."""
 from __future__ import annotations
 import json
 import sys
@@ -8,9 +8,13 @@ from typing import Any
 
 HIGH_RISK_PORTS = {22, 23, 135, 139, 445, 3389, 5432, 6379, 27017}
 
-def score_entry(entry: dict[str, Any]) -> dict[str, Any]:
+def score_entry(entry: dict[str, Any], widened_history: dict[str, int] | None = None) -> dict[str, Any]:
     port = int(entry.get("port", 0))
     addr = str(entry.get("address", "")).strip()
+    key = f"{entry.get('proto', 'tcp')}:{port}:{addr}"
+    history = widened_history or {}
+    prior_widened = int(history.get(key, 0))
+
     is_wildcard = addr in {"0.0.0.0", "::", "*", ""}
     reasons: list[str] = []
     score = 0
@@ -24,18 +28,25 @@ def score_entry(entry: dict[str, Any]) -> dict[str, Any]:
     if port >= 1024 and is_wildcard:
         score += 1
         reasons.append("exposed_ephemeral_or_app")
+    if prior_widened > 0:
+        score += min(3, prior_widened)
+        reasons.append("repeated_widened_drift")
 
     severity = "HIGH" if score >= 6 else "MEDIUM" if score >= 3 else "LOW"
     return {
         **entry,
         "wildcard": is_wildcard,
+        "prior_widened_count": prior_widened,
         "risk_score": score,
         "severity": severity,
         "reasons": reasons,
     }
 
-def correlate(snapshot: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    return sorted((score_entry(e) for e in snapshot), key=lambda x: (-x["risk_score"], x.get("port", 0)))
+def correlate(snapshot: list[dict[str, Any]], widened_history: dict[str, int] | None = None) -> list[dict[str, Any]]:
+    return sorted(
+        (score_entry(e, widened_history) for e in snapshot),
+        key=lambda x: (-x["risk_score"], x.get("port", 0)),
+    )
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:
