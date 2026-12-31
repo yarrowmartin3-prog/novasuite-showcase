@@ -2,7 +2,6 @@
 """NovaSuite V2.2 - Generate JSON & Markdown attestation (human-in-the-loop)."""
 from __future__ import annotations
 from datetime import date, datetime
-import json
 from typing import Any
 
 FRAMEWORKS = ["Loi 25", "NIST CSF 2.0", "ISO 27001", "NIS2"]
