@@ -1,0 +1,5 @@
+[
+  {"proto": "tcp", "port": 22, "address": "0.0.0.0", "pid": "512"},
+  {"proto": "tcp", "port": 443, "address": "127.0.0.1", "pid": "900"},
+  {"proto": "tcp", "port": 8080, "address": "0.0.0.0", "pid": "1420"}
+]
