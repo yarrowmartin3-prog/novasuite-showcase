@@ -51,10 +51,12 @@ def test_diff_added_removed_and_mirror(tmp_path):
     )
 
     diff_ab = diff_mod.compute_diff(snap_a, snap_b, allowlist_file)
-    assert diff_ab["added_count"] == 2
-    assert diff_ab["removed_count"] == 2
-    assert {e["port"] for e in diff_ab["added"]} == {22, 443}
-    assert {e["port"] for e in diff_ab["removed"]} == {22, 8080}
+    assert diff_ab["added_count"] == 1
+    assert diff_ab["removed_count"] == 1
+    assert {e["port"] for e in diff_ab["added"]} == {443}
+    assert {e["port"] for e in diff_ab["removed"]} == {8080}
+    assert diff_ab["widened_count"] == 1
+    assert diff_ab["widened"][0]["after"]["port"] == 22
 
     diff_mirror = diff_mod.compute_diff(snap_b, snap_b, allowlist_file)
     assert diff_mirror["added_count"] == 0
