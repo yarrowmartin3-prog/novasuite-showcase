@@ -14,7 +14,7 @@ def snapshot_map(path: Path, rules: dict) -> dict:
         if not entry:
             continue
         status, reason = classify(entry, rules)
-        key = (entry["proto"], entry["port"], entry["bind"])
+        key = (entry["proto"], entry["port"])
         entries[key] = {
             **entry,
             "status": status,
